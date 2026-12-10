@@ -1,0 +1,1118 @@
+{
+ "nodes": [
+  {
+   "id": "V-101",
+   "tag": "V-101",
+   "kind": "equipment",
+   "subtype": "separator_h",
+   "bbox": {
+    "page": 1,
+    "x0": 1098.0,
+    "y0": 800.0,
+    "x1": 2298.0,
+    "y1": 1352.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "obl_inlet",
+   "tag": "OBL",
+   "kind": "connector",
+   "subtype": "off_sheet",
+   "bbox": {
+    "page": 1,
+    "x0": 100.0,
+    "y0": 906.0,
+    "x1": 200.0,
+    "y1": 940.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "obl_flare_8",
+   "tag": "OBL",
+   "kind": "connector",
+   "subtype": "off_sheet",
+   "bbox": {
+    "page": 1,
+    "x0": 3225.0,
+    "y0": 205.0,
+    "x1": 3325.0,
+    "y1": 250.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "obl_flare_14",
+   "tag": "OBL",
+   "kind": "connector",
+   "subtype": "off_sheet",
+   "bbox": {
+    "page": 1,
+    "x0": 3225.0,
+    "y0": 252.0,
+    "x1": 3325.0,
+    "y1": 297.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "sht5",
+   "tag": "SHT 5",
+   "kind": "connector",
+   "subtype": "off_sheet",
+   "bbox": {
+    "page": 1,
+    "x0": 3225.0,
+    "y0": 478.0,
+    "x1": 3325.0,
+    "y1": 520.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "sht3",
+   "tag": "SHT 3",
+   "kind": "connector",
+   "subtype": "off_sheet",
+   "bbox": {
+    "page": 1,
+    "x0": 3225.0,
+    "y0": 1528.0,
+    "x1": 3325.0,
+    "y1": 1570.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "C-100",
+   "tag": "C-100",
+   "kind": "valve",
+   "subtype": "check",
+   "bbox": {
+    "page": 1,
+    "x0": 310.0,
+    "y0": 905.0,
+    "x1": 360.0,
+    "y1": 945.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "SDV-101",
+   "tag": "SDV-101",
+   "kind": "valve",
+   "subtype": "shutdown",
+   "bbox": {
+    "page": 1,
+    "x0": 510.0,
+    "y0": 875.0,
+    "x1": 565.0,
+    "y1": 945.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "PV-101A",
+   "tag": "PV-101A",
+   "kind": "valve",
+   "subtype": "control",
+   "bbox": {
+    "page": 1,
+    "x0": 990.0,
+    "y0": 870.0,
+    "x1": 1040.0,
+    "y1": 940.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "PSV-101",
+   "tag": "PSV-101",
+   "kind": "valve",
+   "subtype": "relief",
+   "bbox": {
+    "page": 1,
+    "x0": 1270.0,
+    "y0": 195.0,
+    "x1": 1310.0,
+    "y1": 250.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "PV-101B",
+   "tag": "PV-101B",
+   "kind": "valve",
+   "subtype": "control",
+   "bbox": {
+    "page": 1,
+    "x0": 2300.0,
+    "y0": 360.0,
+    "x1": 2360.0,
+    "y1": 410.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "C-101",
+   "tag": "C-101",
+   "kind": "valve",
+   "subtype": "check",
+   "bbox": {
+    "page": 1,
+    "x0": 2696.0,
+    "y0": 488.0,
+    "x1": 2751.0,
+    "y1": 512.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "LV-101A",
+   "tag": "LV-101A",
+   "kind": "valve",
+   "subtype": "control",
+   "bbox": {
+    "page": 1,
+    "x0": 2673.0,
+    "y0": 1490.0,
+    "x1": 2715.0,
+    "y1": 1565.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "pv101b_blk_up",
+   "kind": "valve",
+   "subtype": "gate",
+   "bbox": {
+    "page": 1,
+    "x0": 2314.0,
+    "y0": 300.0,
+    "x1": 2334.0,
+    "y1": 345.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "pv101b_blk_dn",
+   "kind": "valve",
+   "subtype": "gate",
+   "bbox": {
+    "page": 1,
+    "x0": 2314.0,
+    "y0": 430.0,
+    "x1": 2334.0,
+    "y1": 478.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "lv101a_blk_in",
+   "kind": "valve",
+   "subtype": "gate",
+   "bbox": {
+    "page": 1,
+    "x0": 2580.0,
+    "y0": 1533.0,
+    "x1": 2633.0,
+    "y1": 1560.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "lv101a_blk_out",
+   "kind": "valve",
+   "subtype": "gate",
+   "bbox": {
+    "page": 1,
+    "x0": 2753.0,
+    "y0": 1533.0,
+    "x1": 2800.0,
+    "y1": 1560.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "lv101a_bypass",
+   "kind": "valve",
+   "subtype": "globe",
+   "bbox": {
+    "page": 1,
+    "x0": 2670.0,
+    "y0": 1652.0,
+    "x1": 2729.0,
+    "y1": 1677.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "a_lg_top",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1375.0,
+    "y0": 675.0,
+    "x1": 1395.0,
+    "y1": 710.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "a_lt_top",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1455.0,
+    "y0": 675.0,
+    "x1": 1475.0,
+    "y1": 710.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "a_eq_top",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1405.0,
+    "y0": 730.0,
+    "x1": 1440.0,
+    "y1": 748.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "a_noz_top",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1495.0,
+    "y0": 730.0,
+    "x1": 1535.0,
+    "y1": 748.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "a_lt_bot",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1470.0,
+    "y0": 1167.0,
+    "x1": 1505.0,
+    "y1": 1185.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "a_eq_bot",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1405.0,
+    "y0": 1220.0,
+    "x1": 1440.0,
+    "y1": 1237.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "a_lg_bot",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1375.0,
+    "y0": 1250.0,
+    "x1": 1395.0,
+    "y1": 1285.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "a_lg_drain",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1375.0,
+    "y0": 1420.0,
+    "x1": 1395.0,
+    "y1": 1455.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "a_lt_drain",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1455.0,
+    "y0": 1420.0,
+    "x1": 1475.0,
+    "y1": 1455.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "a_vent_drain",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1505.0,
+    "y0": 1390.0,
+    "x1": 1520.0,
+    "y1": 1425.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "b_lg_top",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1735.0,
+    "y0": 675.0,
+    "x1": 1755.0,
+    "y1": 710.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "b_lt_top",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1808.0,
+    "y0": 665.0,
+    "x1": 1828.0,
+    "y1": 705.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "b_eq_top",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1765.0,
+    "y0": 730.0,
+    "x1": 1800.0,
+    "y1": 748.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "b_noz_top",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1855.0,
+    "y0": 730.0,
+    "x1": 1895.0,
+    "y1": 748.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "b_lt_bot",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1830.0,
+    "y0": 1157.0,
+    "x1": 1865.0,
+    "y1": 1175.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "b_eq_bot",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1765.0,
+    "y0": 1220.0,
+    "x1": 1800.0,
+    "y1": 1237.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "b_lg_bot",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1735.0,
+    "y0": 1250.0,
+    "x1": 1755.0,
+    "y1": 1285.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "b_lg_drain",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1735.0,
+    "y0": 1420.0,
+    "x1": 1755.0,
+    "y1": 1455.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "b_lt_drain",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1808.0,
+    "y0": 1420.0,
+    "x1": 1828.0,
+    "y1": 1455.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "b_vent_drain",
+   "kind": "valve",
+   "subtype": "ball",
+   "bbox": {
+    "page": 1,
+    "x0": 1857.0,
+    "y0": 1390.0,
+    "x1": 1877.0,
+    "y1": 1425.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "PIC-101A",
+   "tag": "PIC-101A",
+   "kind": "instrument",
+   "subtype": "PIC",
+   "bbox": {
+    "page": 1,
+    "x0": 1022.0,
+    "y0": 343.0,
+    "x1": 1074.0,
+    "y1": 393.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "PT-101A",
+   "tag": "PT-101A",
+   "kind": "instrument",
+   "subtype": "PT",
+   "bbox": {
+    "page": 1,
+    "x0": 2105.0,
+    "y0": 337.0,
+    "x1": 2165.0,
+    "y1": 397.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "PIC-101B",
+   "tag": "PIC-101B",
+   "kind": "instrument",
+   "subtype": "PIC",
+   "bbox": {
+    "page": 1,
+    "x0": 2457.0,
+    "y0": 365.0,
+    "x1": 2508.0,
+    "y1": 412.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "PT-101B",
+   "tag": "PT-101B",
+   "kind": "instrument",
+   "subtype": "PT",
+   "bbox": {
+    "page": 1,
+    "x0": 2562.0,
+    "y0": 421.0,
+    "x1": 2622.0,
+    "y1": 481.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "PT-101D",
+   "tag": "PT-101D",
+   "kind": "instrument",
+   "subtype": "PT",
+   "bbox": {
+    "page": 1,
+    "x0": 2020.0,
+    "y0": 528.0,
+    "x1": 2080.0,
+    "y1": 588.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "USC-101",
+   "tag": "USC-101",
+   "kind": "instrument",
+   "subtype": "USC",
+   "bbox": {
+    "page": 1,
+    "x0": 1935.0,
+    "y0": 530.0,
+    "x1": 1990.0,
+    "y1": 585.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "USC-100",
+   "tag": "USC-100",
+   "kind": "instrument",
+   "subtype": "USC",
+   "bbox": {
+    "page": 1,
+    "x0": 457.0,
+    "y0": 590.0,
+    "x1": 512.0,
+    "y1": 645.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "HS-100",
+   "tag": "HS-100",
+   "kind": "instrument",
+   "subtype": "HS",
+   "bbox": {
+    "page": 1,
+    "x0": 588.0,
+    "y0": 588.0,
+    "x1": 648.0,
+    "y1": 648.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "FQI-101",
+   "tag": "FQI-101",
+   "kind": "instrument",
+   "subtype": "FQI",
+   "bbox": {
+    "page": 1,
+    "x0": 738.0,
+    "y0": 708.0,
+    "x1": 795.0,
+    "y1": 763.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "FT-101",
+   "tag": "FT-101",
+   "kind": "instrument",
+   "subtype": "FT",
+   "bbox": {
+    "page": 1,
+    "x0": 737.0,
+    "y0": 797.0,
+    "x1": 797.0,
+    "y1": 857.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "PI-101C",
+   "tag": "PI-101C",
+   "kind": "instrument",
+   "subtype": "PI",
+   "bbox": {
+    "page": 1,
+    "x0": 1622.0,
+    "y0": 652.0,
+    "x1": 1676.0,
+    "y1": 705.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "PT-101C",
+   "tag": "PT-101C",
+   "kind": "instrument",
+   "subtype": "PT",
+   "bbox": {
+    "page": 1,
+    "x0": 1619.0,
+    "y0": 720.0,
+    "x1": 1679.0,
+    "y1": 780.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "LG-101A",
+   "tag": "LG-101A",
+   "kind": "instrument",
+   "subtype": "LG",
+   "bbox": {
+    "page": 1,
+    "x0": 1352.0,
+    "y0": 1045.0,
+    "x1": 1412.0,
+    "y1": 1105.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "LT-101A",
+   "tag": "LT-101A",
+   "kind": "instrument",
+   "subtype": "LT",
+   "bbox": {
+    "page": 1,
+    "x0": 1435.0,
+    "y0": 1045.0,
+    "x1": 1495.0,
+    "y1": 1105.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "LG-101B",
+   "tag": "LG-101B",
+   "kind": "instrument",
+   "subtype": "LG",
+   "bbox": {
+    "page": 1,
+    "x0": 1715.0,
+    "y0": 992.0,
+    "x1": 1775.0,
+    "y1": 1052.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "LT-101B",
+   "tag": "LT-101B",
+   "kind": "instrument",
+   "subtype": "LT",
+   "bbox": {
+    "page": 1,
+    "x0": 1790.0,
+    "y0": 993.0,
+    "x1": 1850.0,
+    "y1": 1053.0
+   },
+   "attrs": {}
+  },
+  {
+   "id": "LIC-101A",
+   "tag": "LIC-101A",
+   "kind": "instrument",
+   "subtype": "LIC",
+   "bbox": {
+    "page": 1,
+    "x0": 2668.0,
+    "y0": 1168.0,
+    "x1": 2722.0,
+    "y1": 1222.0
+   },
+   "attrs": {}
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "obl_inlet",
+   "to": "C-100"
+  },
+  {
+   "id": "e2",
+   "from": "C-100",
+   "to": "SDV-101"
+  },
+  {
+   "id": "e3",
+   "from": "SDV-101",
+   "to": "FT-101"
+  },
+  {
+   "id": "e4",
+   "from": "FT-101",
+   "to": "PV-101A"
+  },
+  {
+   "id": "e5",
+   "from": "PV-101A",
+   "to": "V-101"
+  },
+  {
+   "id": "e6",
+   "from": "V-101",
+   "to": "PSV-101"
+  },
+  {
+   "id": "e7",
+   "from": "PSV-101",
+   "to": "obl_flare_8"
+  },
+  {
+   "id": "e8",
+   "from": "V-101",
+   "to": "pv101b_blk_dn"
+  },
+  {
+   "id": "e9",
+   "from": "V-101",
+   "to": "C-101"
+  },
+  {
+   "id": "e10",
+   "from": "pv101b_blk_dn",
+   "to": "C-101"
+  },
+  {
+   "id": "e11",
+   "from": "PT-101D",
+   "to": "V-101"
+  },
+  {
+   "id": "e12",
+   "from": "PT-101D",
+   "to": "pv101b_blk_dn"
+  },
+  {
+   "id": "e13",
+   "from": "PT-101D",
+   "to": "C-101"
+  },
+  {
+   "id": "e14",
+   "from": "PT-101A",
+   "to": "V-101"
+  },
+  {
+   "id": "e15",
+   "from": "PT-101A",
+   "to": "pv101b_blk_dn"
+  },
+  {
+   "id": "e16",
+   "from": "PT-101A",
+   "to": "C-101"
+  },
+  {
+   "id": "e17",
+   "from": "PT-101B",
+   "to": "V-101"
+  },
+  {
+   "id": "e18",
+   "from": "PT-101B",
+   "to": "pv101b_blk_dn"
+  },
+  {
+   "id": "e19",
+   "from": "PT-101B",
+   "to": "C-101"
+  },
+  {
+   "id": "e20",
+   "from": "pv101b_blk_dn",
+   "to": "PV-101B"
+  },
+  {
+   "id": "e21",
+   "from": "PV-101B",
+   "to": "pv101b_blk_up"
+  },
+  {
+   "id": "e22",
+   "from": "pv101b_blk_up",
+   "to": "obl_flare_14"
+  },
+  {
+   "id": "e23",
+   "from": "C-101",
+   "to": "sht5"
+  },
+  {
+   "id": "e24",
+   "from": "V-101",
+   "to": "lv101a_blk_in"
+  },
+  {
+   "id": "e25",
+   "from": "V-101",
+   "to": "lv101a_bypass"
+  },
+  {
+   "id": "e26",
+   "from": "lv101a_blk_in",
+   "to": "lv101a_bypass"
+  },
+  {
+   "id": "e27",
+   "from": "lv101a_blk_in",
+   "to": "LV-101A"
+  },
+  {
+   "id": "e28",
+   "from": "LV-101A",
+   "to": "lv101a_blk_out"
+  },
+  {
+   "id": "e29",
+   "from": "lv101a_blk_out",
+   "to": "lv101a_bypass"
+  },
+  {
+   "id": "e30",
+   "from": "lv101a_blk_out",
+   "to": "sht3"
+  },
+  {
+   "id": "e31",
+   "from": "lv101a_bypass",
+   "to": "sht3"
+  },
+  {
+   "id": "e32",
+   "from": "V-101",
+   "to": "PT-101C"
+  },
+  {
+   "id": "e33",
+   "from": "V-101",
+   "to": "LG-101A"
+  },
+  {
+   "id": "e34",
+   "from": "V-101",
+   "to": "LT-101A"
+  },
+  {
+   "id": "e35",
+   "from": "LG-101A",
+   "to": "a_lg_top"
+  },
+  {
+   "id": "e36",
+   "from": "LG-101A",
+   "to": "a_eq_top"
+  },
+  {
+   "id": "e37",
+   "from": "LG-101A",
+   "to": "a_eq_bot"
+  },
+  {
+   "id": "e38",
+   "from": "LG-101A",
+   "to": "a_lg_bot"
+  },
+  {
+   "id": "e39",
+   "from": "LG-101A",
+   "to": "a_lg_drain"
+  },
+  {
+   "id": "e40",
+   "from": "LT-101A",
+   "to": "a_lt_top"
+  },
+  {
+   "id": "e41",
+   "from": "LT-101A",
+   "to": "a_noz_top"
+  },
+  {
+   "id": "e42",
+   "from": "LT-101A",
+   "to": "a_lt_bot"
+  },
+  {
+   "id": "e43",
+   "from": "LT-101A",
+   "to": "a_lt_drain"
+  },
+  {
+   "id": "e44",
+   "from": "LT-101A",
+   "to": "a_vent_drain"
+  },
+  {
+   "id": "e45",
+   "from": "V-101",
+   "to": "LG-101B"
+  },
+  {
+   "id": "e46",
+   "from": "V-101",
+   "to": "LT-101B"
+  },
+  {
+   "id": "e47",
+   "from": "LG-101B",
+   "to": "b_lg_top"
+  },
+  {
+   "id": "e48",
+   "from": "LG-101B",
+   "to": "b_eq_top"
+  },
+  {
+   "id": "e49",
+   "from": "LG-101B",
+   "to": "b_eq_bot"
+  },
+  {
+   "id": "e50",
+   "from": "LG-101B",
+   "to": "b_lg_bot"
+  },
+  {
+   "id": "e51",
+   "from": "LG-101B",
+   "to": "b_lg_drain"
+  },
+  {
+   "id": "e52",
+   "from": "LT-101B",
+   "to": "b_lt_top"
+  },
+  {
+   "id": "e53",
+   "from": "LT-101B",
+   "to": "b_noz_top"
+  },
+  {
+   "id": "e54",
+   "from": "LT-101B",
+   "to": "b_lt_bot"
+  },
+  {
+   "id": "e55",
+   "from": "LT-101B",
+   "to": "b_lt_drain"
+  },
+  {
+   "id": "e56",
+   "from": "LT-101B",
+   "to": "b_vent_drain"
+  },
+  {
+   "id": "e57",
+   "from": "V-101",
+   "to": "a_noz_top"
+  },
+  {
+   "id": "e58",
+   "from": "V-101",
+   "to": "b_noz_top"
+  },
+  {
+   "id": "e59",
+   "from": "USC-100",
+   "to": "HS-100",
+   "service": "signal"
+  },
+  {
+   "id": "e60",
+   "from": "USC-101",
+   "to": "SDV-101",
+   "service": "signal"
+  },
+  {
+   "id": "e61",
+   "from": "FT-101",
+   "to": "FQI-101",
+   "service": "signal"
+  },
+  {
+   "id": "e62",
+   "from": "PIC-101A",
+   "to": "PV-101A",
+   "service": "signal"
+  },
+  {
+   "id": "e63",
+   "from": "PT-101A",
+   "to": "PIC-101A",
+   "service": "signal"
+  },
+  {
+   "id": "e64",
+   "from": "PT-101D",
+   "to": "USC-101",
+   "service": "signal"
+  },
+  {
+   "id": "e65",
+   "from": "PT-101C",
+   "to": "PI-101C",
+   "service": "signal"
+  },
+  {
+   "id": "e66",
+   "from": "LT-101B",
+   "to": "USC-101",
+   "service": "signal"
+  },
+  {
+   "id": "e67",
+   "from": "LT-101A",
+   "to": "LIC-101A",
+   "service": "signal"
+  },
+  {
+   "id": "e68",
+   "from": "LIC-101A",
+   "to": "LV-101A",
+   "service": "signal"
+  },
+  {
+   "id": "e69",
+   "from": "PIC-101B",
+   "to": "PV-101B",
+   "service": "signal"
+  },
+  {
+   "id": "e70",
+   "from": "PT-101B",
+   "to": "PIC-101B",
+   "service": "signal"
+  }
+ ],
+ "meta": {
+  "sheet_title": "High Pressure Separator - Gas Production Facility",
+  "drawing_no": "D-254-002",
+  "source": "01_HP_Separator_Kenexis.png"
+ }
+}

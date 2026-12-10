@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.env
+data/
+*.db
+.pytest_cache/
+Plan/
+
+# Third-party sample drawings (internal use only) and media rendered from them
+pids/0*.png
+pids/10_*.png
+pids/_source/
+frontend/media/hero.*
+frontend/media/hero-poster.jpg

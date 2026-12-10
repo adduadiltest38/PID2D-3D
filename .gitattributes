@@ -1,0 +1,3 @@
+# Vendored third-party files: keep exact bytes (sha256 in frontend/vendor/VERSIONS.md), no CRLF conversion.
+frontend/vendor/** -text
+frontend/fonts/** -text

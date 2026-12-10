@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced · PID_3D</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme-switch.js"></script>
+</head>
+<body class="sky">
+  <header class="topbar">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 2.5 20.5 7.25v9.5L12 21.5 3.5 16.75v-9.5Z" />
+        <path d="M3.5 7.25 12 12l8.5-4.75M12 12v9.5" />
+      </svg>
+      PID_3D
+    </a>
+    <nav class="topbar-nav" aria-label="Site">
+      <a class="topbar-link" href="/">New drawing</a>
+      <a class="topbar-link" href="advanced.html" aria-current="page">Advanced</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" title="Light theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
+        </svg>
+        <span class="sr-only">Light theme</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="app" class="content">
+    <div class="page-head">
+      <p class="eyebrow">Advanced</p>
+      <h1>Projects</h1>
+      <p class="muted">Group drawings into projects, upload them step by step and review each graph before the 3D build.</p>
+    </div>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="new-project-title">
+        <h2 id="new-project-title">New project</h2>
+        <form id="project-form" class="row" novalidate>
+          <label class="sr-only" for="project-name">Project name</label>
+          <input id="project-name" name="name" type="text" maxlength="200" required
+                 placeholder="e.g. HP separator area" autocomplete="off">
+          <button type="submit">Create</button>
+        </form>
+        <p id="project-msg" class="message" role="status" hidden></p>
+      </section>
+
+      <section class="card" aria-labelledby="upload-title">
+        <h2 id="upload-title">Upload P&amp;ID</h2>
+        <form id="upload-form" novalidate>
+          <label for="upload-project">Project</label>
+          <select id="upload-project" name="project" required>
+            <option value="">Create a project first</option>
+          </select>
+
+          <label id="dropzone" class="dropzone" for="file-input">
+            <input id="file-input" class="sr-only" type="file"
+                   accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M12 15V4M7.5 8.5 12 4l4.5 4.5" />
+                <path d="M4 14v4.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V14" />
+              </svg>
+            </span>
+            <span class="dropzone-main">Drop a file here or <u>browse</u></span>
+            <span class="dropzone-hint">PDF, PNG or JPG · max 20 MB</span>
+            <span id="file-name" class="dropzone-file" hidden></span>
+          </label>
+
+          <button id="upload-btn" type="submit" disabled>Upload</button>
+        </form>
+        <p id="upload-msg" class="message" role="status" hidden></p>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <p id="projects-msg" class="message" role="status" hidden></p>
+      <ul id="project-list" class="project-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span class="muted">PID_3D · conceptual 3D from P&amp;IDs</span>
+    <span class="foot-status">API <span id="api-status">checking…</span></span>
+  </footer>
+
+  <script type="module" src="js/upload.js"></script>
+</body>
+</html>

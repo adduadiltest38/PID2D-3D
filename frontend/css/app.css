@@ -1,0 +1,263 @@
+/* Dark theme for the review (project.html) and 3D viewer (viewer.html) pages.
+   Load order: main.css (layout) -> theme.css (tokens, base, components) -> this file.
+   main.css keeps every size and grid; this file only re-skins its components with theme tokens. */
+
+/* Tokens main.css uses that theme.css has no name for. */
+:root {
+  --info: var(--accent);
+  --info-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+  --ok-bg: color-mix(in srgb, var(--ok) 14%, transparent);
+  --warn-bg: color-mix(in srgb, var(--warn) 14%, transparent);
+  --err-bg: color-mix(in srgb, var(--err) 14%, transparent);
+  --field-bg: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+/* --- frame: top bar + footer come from theme.css (.topbar, .site-foot) ------------ */
+
+/* main.css makes body a flex column: the centred bars need an explicit width. */
+.topbar { width: 100%; }
+
+.content { flex: 1; max-width: 1120px; }
+
+.back {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.back:hover { color: var(--accent); }
+
+/* --- cards = glass panels ------------------------------------------------------- */
+
+.card {
+  border-color: var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--glow-soft);
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
+}
+
+.card h2 { font-size: var(--text-lg); font-weight: 600; }
+.side-block h3,
+.model-side h3 { font-size: var(--text-base); font-weight: 600; }
+
+/* --- controls ------------------------------------------------------------------- */
+
+label { font-weight: 500; }
+
+input[type="text"],
+input[type="number"],
+select {
+  border-color: var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--field-bg);
+  color: var(--fg);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover,
+select:hover { border-color: var(--accent); }
+
+select option { background: var(--bg-2); color: var(--fg); }
+
+/* Primary button = glow pill; .secondary = outline pill; .danger = error outline.
+   :where() keeps the base rule at element weight, so the variants below win. */
+button:where(:not(.list-button, .theme-toggle)),
+.button-link {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  color: var(--accent-fg);
+  font-family: var(--font-display);
+  box-shadow: var(--glow-accent);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+button:where(:not(.list-button, .theme-toggle)):hover:not(:disabled),
+.button-link:hover { box-shadow: var(--glow-accent), var(--glow-accent-2); }
+
+button:where(:not(.list-button, .theme-toggle)):active:not(:disabled) { transform: translateY(1px) scale(0.98); }
+
+button.secondary {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--fg);
+  box-shadow: none;
+}
+
+button.secondary:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: none;
+}
+
+button.danger {
+  border-color: color-mix(in srgb, var(--err) 60%, transparent);
+  background: transparent;
+  color: var(--err);
+  box-shadow: none;
+}
+
+button.danger:hover:not(:disabled) { background: var(--err-bg); box-shadow: none; }
+
+.review-toolbar button[aria-pressed="true"] {
+  border-color: transparent;
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  color: var(--accent-fg);
+}
+
+button:disabled { box-shadow: none; }
+
+.toggle { color: var(--muted); }
+.toggle input { accent-color: var(--accent); }
+
+/* --- lists, tables, badges ---------------------------------------------------------- */
+
+.jobs th { font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.jobs th,
+.jobs td { border-bottom-color: var(--border); }
+.jobs td { font-family: var(--font-mono); font-size: var(--text-xs); }
+.jobs td.error-text { font-family: var(--font-display); font-size: var(--text-sm); }
+
+.badge,
+.sev { border: 1px solid currentColor; font-family: var(--font-mono); letter-spacing: 0.04em; }
+.badge { font-size: var(--text-xs); }
+
+.list-button { border-radius: var(--radius-sm); }
+.list-button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.list-button.selected { background: var(--info-bg); color: var(--accent); }
+
+.side-block { border-top-color: var(--border); }
+.side-block summary:hover { color: var(--accent); }
+
+/* --- drawing (always a white page) + 3D view ---------------------------------------- */
+
+/* Same box colours as the home page's extraction view: readable on the white drawing. */
+.kind-equipment { color: #0077b6; }
+.kind-valve { color: #6a4ce0; }
+.kind-instrument { color: #0f8a55; }
+.kind-connector { color: #9a6400; }
+.kind-other { color: #4b5878; }
+
+.viewer,
+.model-view {
+  border-color: var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--glow-soft);
+}
+
+.model-view { background: radial-gradient(ellipse at 50% 40%, var(--bg-2), var(--bg)); }
+
+.label3d {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  font-family: var(--font-mono);
+}
+
+.label3d.equipment { color: var(--accent); }
+
+/* --- live twin page ---------------------------------------------------------------------- */
+
+.sim-banner {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--warn) 55%, transparent);
+  border-radius: var(--radius-sm, 6px);
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  color: var(--fg);
+  font-size: var(--text-sm);
+}
+.sim-banner strong { color: var(--warn); }
+
+.twin-clock { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted); }
+
+.twin-state {
+  --tone: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--text-sm);
+  color: var(--fg);
+}
+.twin-state::before {
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 6px var(--tone);
+}
+.twin-state[data-state="live"] { --tone: var(--ok); }
+.twin-state[data-state="connecting"],
+.twin-state[data-state="reconnecting"],
+.twin-state[data-state="paused"] { --tone: var(--warn); }
+.twin-state[data-state="lost"],
+.twin-state[data-state="stopped"] { --tone: var(--err); }
+
+.label3d.value-label {
+  display: grid;
+  gap: 1px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+.vl-row { display: flex; justify-content: space-between; gap: 0.8em; }
+.vl-tag { color: var(--muted); }
+.vl-val { color: var(--fg); font-variant-numeric: tabular-nums; }
+.vl-vessel .vl-tag { color: var(--accent); }
+.vl-alarm .vl-val { color: var(--warn); font-weight: 600; }
+.vl-bad .vl-val { color: var(--err); }
+
+.twin-live dd { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* --- advanced page: page head, upload drop box, project list ---------------------------- */
+
+.page-head { margin: var(--space-4) 0 var(--space-6); }
+.page-head h1 { margin: var(--space-2) 0; font-size: var(--text-2xl); letter-spacing: -0.02em; }
+.page-head p:last-child { max-width: 40rem; margin: 0; }
+
+.topbar-link[aria-current="page"] { color: var(--fg); }
+
+.dropzone {
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg) 35%, transparent);
+  transition: border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+
+.dropzone:hover,
+.dropzone.dragging {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.dropzone .drop-icon { width: 40px; height: 40px; margin-bottom: var(--space-1); }
+.dropzone .drop-icon svg { width: 20px; height: 20px; }
+.dropzone-main { font-weight: 600; }
+.dropzone-main u { color: var(--accent); text-underline-offset: 3px; }
+
+.project-list li {
+  align-items: center;
+  margin: 0 calc(-1 * var(--space-3));
+  padding: var(--space-3);
+  border-top-color: var(--border);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.project-list li:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.project-list a { color: var(--fg); text-decoration: none; }
+.project-list a:hover { color: var(--accent); }
+.project-list .muted { font-family: var(--font-mono); font-size: var(--text-xs); }
+
+/* Cards in a row keep their own height (the short "New project" card does not stretch). */
+.content > .grid { align-items: start; }
