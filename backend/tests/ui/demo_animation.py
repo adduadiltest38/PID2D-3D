@@ -5,8 +5,8 @@ Console errors and CSP violations are captured; any one fails the demo.
 Uses the newest built job (or --job <id>); its clip is dropped first (DELETE is not offered, so a
 `POST /jobs/{id}/build` rebuild is used) unless --keep. The render is real: headless Blender, a few minutes.
 
-Needs the server running:  cd backend && .venv/Scripts/python -m uvicorn app.main:app --port 8000
-Run:                       backend/.venv/Scripts/python backend/tests/ui/demo_animation.py [--job ID] [--keep] [--no-pause]
+Needs the server running:  cd backend && python -m uvicorn app.main:app --port 8000
+Run:                       python backend/tests/ui/demo_animation.py [--job ID] [--keep] [--no-pause]
 """
 import sys
 import time

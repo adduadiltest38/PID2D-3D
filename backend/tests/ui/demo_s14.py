@@ -5,9 +5,9 @@ The home page with the video is S15, so the demo serves a minimal test page at t
 (Playwright route) carrying the exact CSP header the server sends for `/`; the media files come from
 the real server. Console errors and CSP violations are captured; any one fails the demo.
 
-Needs the server running:  cd backend && .venv/Scripts/python -m uvicorn app.main:app --port 8000
+Needs the server running:  cd backend && python -m uvicorn app.main:app --port 8000
 and the rendered files in frontend/media (tools.render_hero).
-Run:                       backend/.venv/Scripts/python backend/tests/ui/demo_s14.py [--no-pause]
+Run:                       python backend/tests/ui/demo_s14.py [--no-pause]
 """
 import sys
 from pathlib import Path

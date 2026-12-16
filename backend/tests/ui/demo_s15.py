@@ -12,8 +12,8 @@ Console errors and CSP violations are captured on every page; the only expected 
 browser's own log line for the refused approve (HTTP 409) in step 3.
 LLM replies come from the cache (earlier runs of sheet 01), so the demo costs ~$0.
 
-Needs the server running:  cd backend && .venv/Scripts/python -m uvicorn app.main:app --port 8000
-Run:                       backend/.venv/Scripts/python backend/tests/ui/demo_s15.py [--no-pause]
+Needs the server running:  cd backend && python -m uvicorn app.main:app --port 8000
+Run:                       python backend/tests/ui/demo_s15.py [--no-pause]
 """
 import base64
 import sys

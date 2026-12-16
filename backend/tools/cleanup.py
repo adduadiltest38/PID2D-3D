@@ -1,8 +1,8 @@
 """Data retention: delete idle jobs not updated for N days, plus orphan files under DATA_DIR.
 
 Run from backend/ while the dev server is NOT running (it works on the dev DB from backend/.env):
-  .venv/Scripts/python.exe -m tools.cleanup --days 30          # dry run: lists what would go
-  .venv/Scripts/python.exe -m tools.cleanup --days 30 --yes    # deletes
+  python -m tools.cleanup --days 30          # dry run: lists what would go
+  python -m tools.cleanup --days 30 --yes    # deletes
 
 Old job = run_status idle, not waiting for review, updated_at older than N days: its rows and work dir go;
 the uploaded document and the project stay (delete the project for those). Orphans = work dirs and

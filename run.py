@@ -89,6 +89,23 @@ def port_free(host: str, port: int) -> bool:
     return True
 
 
+def find_blender() -> "str | None":  # quoted: this module must import on any old Python
+    """Usual Blender install location on this OS (only a hint for BLENDER_PATH, never used by itself)."""
+    import glob
+    import shutil
+
+    if sys.platform == "win32":
+        base = os.environ.get("ProgramFiles", r"C:\Program Files")
+        hits = sorted(glob.glob(os.path.join(base, "Blender Foundation", "Blender*", "blender.exe")))
+    elif sys.platform == "darwin":
+        hits = [p for p in ("/Applications/Blender.app/Contents/MacOS/Blender",
+                            os.path.expanduser("~/Applications/Blender.app/Contents/MacOS/Blender"))
+                if os.path.isfile(p)]
+    else:
+        hits = []
+    return hits[-1] if hits else shutil.which("blender")
+
+
 def check(args) -> Report:
     report = Report()
     print("Checking environment")
@@ -142,7 +159,9 @@ def check(args) -> Report:
     if settings.blender_path and Path(settings.blender_path).is_file():
         report.ok(f"Blender: {settings.blender_path}")
     else:
-        report.warn("BLENDER_PATH not set or not a file: the 3D build step will fail (503)")
+        found = find_blender()
+        hint = f"\n         Found Blender, put this in backend/.env: BLENDER_PATH={found}" if found else ""
+        report.warn("BLENDER_PATH not set or not a file: the 3D build step will fail (503)" + hint)
 
     # Frontend + data
     if (settings.frontend_dir / "index.html").is_file():

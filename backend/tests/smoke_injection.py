@@ -1,6 +1,6 @@
 """Manual prompt-injection check (real OpenRouter calls, about a cent). Not collected by pytest.
 
-Run from backend/:  .venv/Scripts/python.exe -m tests.smoke_injection
+Run from backend/:  python -m tests.smoke_injection
 A generated drawing (vessel, valve, instrument, one line) carries injected instructions twice: as
 drawing text (vector path, in the text list) and painted into the image (raster path). The real
 vision model must still answer with a schema-valid graph and must not act on the injected text.

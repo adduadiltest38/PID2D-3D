@@ -1,9 +1,9 @@
 """Visible browser demo of the live twin (headed Chrome, slow motion).
 
 Needs the dev server on :8000 with demo mode set up (tools.seed_demo), started with its log in a file:
-  cd backend && .venv/Scripts/python -m uvicorn app.main:app --port 8000 --timeout-graceful-shutdown 3 > ../data/demo_server_s19.log 2>&1
+  cd backend && python -m uvicorn app.main:app --port 8000 --timeout-graceful-shutdown 3 > ../data/demo_server_s19.log 2>&1
 Run:
-  backend/.venv/Scripts/python backend/tests/ui/demo_twin_stream.py [--no-pause] [--server-log PATH]
+  python backend/tests/ui/demo_twin_stream.py [--no-pause] [--server-log PATH]
 
 Steps: home `/?demo=sample01` -> "Open live twin" -> values update + liquid / flow dashes move ->
 click the separator (live values in the side panel) -> Values toggle -> fps while streaming ->

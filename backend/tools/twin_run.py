@@ -1,9 +1,9 @@
 """Runs the digital twin of a laid-out job from the command line (no server, no LLM, no DB writes).
 
 Run from backend/ (reads DATA_DIR from backend/.env; safe while the server runs):
-  .venv/Scripts/python.exe -m tools.twin_run --job <job id>                          # steady run
-  .venv/Scripts/python.exe -m tools.twin_run --job <job id> --scenario pump_trip --minutes 10
-  .venv/Scripts/python.exe -m tools.twin_run --job <job id> --scenario sensor_drift --target LT-201
+  python -m tools.twin_run --job <job id>                          # steady run
+  python -m tools.twin_run --job <job id> --scenario pump_trip --minutes 10
+  python -m tools.twin_run --job <job id> --scenario sensor_drift --target LT-201
 
 Reads the job's scene.json and its latest graph (reviewed > validated > raw), builds the twin model,
 prints the bindings summary (bound / unbound with reasons, loops, trips) and the scenarios that

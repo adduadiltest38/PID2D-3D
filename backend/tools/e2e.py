@@ -2,8 +2,8 @@
 
 Run from backend/ while the dev server is NOT running (this process starts its own worker on the
 dev DB and DATA_DIR from backend/.env, so earlier LLM replies are served from the cache):
-  .venv/Scripts/python.exe -m tools.e2e                                  # sheets 01, 06, 09
-  .venv/Scripts/python.exe -m tools.e2e ../pids/10_Pig_Receiver_typical.png --no-auto-approve
+  python -m tools.e2e                                  # sheets 01, 06, 09
+  python -m tools.e2e ../pids/10_Pig_Receiver_typical.png --no-auto-approve
 
 Auto-approve (default on, for this test only) does what a reviewer's Approve click does
 (`POST /approve`); a graph with blocking issues is reported as such, never forced through.

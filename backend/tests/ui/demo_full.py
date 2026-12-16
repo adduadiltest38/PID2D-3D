@@ -13,9 +13,9 @@ browser's own "Failed to load resource" lines for the refused requests and ignor
 LLM replies come from the cache (earlier runs of sheet 01): billed LLM calls of the new job are counted
 from the dev DB and must be 0.
 
-Needs the server running:  cd backend && .venv/Scripts/python -m uvicorn app.main:app --port 8000
-and the demo seeded once:  cd backend && .venv/Scripts/python -m tools.seed_demo   (server stopped)
-Run:                       backend/.venv/Scripts/python backend/tests/ui/demo_full.py [--no-pause]
+Needs the server running:  cd backend && python -m uvicorn app.main:app --port 8000
+and the demo seeded once:  cd backend && python -m tools.seed_demo   (server stopped)
+Run:                       python backend/tests/ui/demo_full.py [--no-pause]
 """
 import base64
 import json

@@ -14,7 +14,7 @@ the plant out, and headless Blender builds the model, which you view and downloa
 
 | | Version used | Notes |
 |---|---|---|
-| OS | Windows 11 | Other OSes should work; not tested |
+| OS | Windows 11, macOS (Apple silicon) | Linux should work; not tested |
 | Python | 3.12 | |
 | Blender | 5.2 | Headless only; only needed for the 3D build step |
 | OpenRouter account | — | API key; vision + text model slugs |
@@ -24,6 +24,11 @@ No GPU needed. All model calls go to OpenRouter.
 
 ## Setup
 
+Quickest on any OS: `python run.py --install` (see [Run](#run)), then copy `backend/.env.example`
+to `backend/.env`. By hand:
+
+Windows (PowerShell):
+
 ```powershell
 cd backend
 python -m venv .venv
@@ -32,6 +37,21 @@ python -m venv .venv
 copy .env.example .env
 ```
 
+macOS / Linux (the system `python3` on macOS is 3.9: install 3.12 with `brew install python@3.12`
+or `uv python install 3.12`):
+
+```bash
+cd backend
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements-dev.txt          # optional
+cp .env.example .env
+```
+
+In the commands below and in the scripts' docstrings, `python` means the venv's Python:
+`.venv\Scripts\python.exe` on Windows, `.venv/bin/python` on macOS / Linux (or activate the venv:
+`.venv\Scripts\activate` / `source .venv/bin/activate`).
+
 Fill in `backend/.env` (never commit it; it is gitignored):
 
 | Setting | Meaning |
@@ -39,7 +59,7 @@ Fill in `backend/.env` (never commit it; it is gitignored):
 | `OPENROUTER_API_KEY` | Your OpenRouter key. Server-side only. |
 | `OPENROUTER_MODEL_VISION` | Extraction model, e.g. `google/gemini-3.8-flash` |
 | `OPENROUTER_MODEL_TEXT` | Validator / spec model, e.g. `anthropic/claude-haiku-5.5` |
-| `BLENDER_PATH` | Full path to `blender.exe`, e.g. `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` |
+| `BLENDER_PATH` | Full path to the Blender executable. Windows: `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`; macOS: `/Applications/Blender.app/Contents/MacOS/Blender`; Linux: `which blender` |
 | `DATA_DIR` | Uploads, work files, models and the SQLite DB (default `../data`, relative to `backend/`) |
 | `JOB_TOKEN_BUDGET` | Max LLM tokens per job (default 300000) |
 | `RATE_*`, `MAX_*` | Rate limits and upload / body caps (see `.env.example`) |
@@ -48,22 +68,22 @@ Every other setting has a working default. `.env.example` lists them all with co
 
 ## Run
 
-From the repo root, with any Python 3.12+:
+From the repo root, with any Python 3.12+ (`python3.12` on macOS / Linux):
 
-```powershell
-python run.py --install   # first time: creates backend\.venv and installs backend\requirements.txt
+```bash
+python run.py --install   # first time: creates backend/.venv and installs backend/requirements.txt
 python run.py             # checks the environment, then serves the API and the web UI on port 8000
 python run.py --open      # same, and opens the browser
 python run.py --check     # checks only
 ```
 
-`run.py` re-runs itself with `backend\.venv`'s Python. Its checks cover the Python version, the
+`run.py` re-runs itself with `backend/.venv`'s Python. Its checks cover the Python version, the
 pinned packages, `backend/.env` (key, models, Blender path), the frontend folder, the data dir and
 the port. A `[FAIL]` stops the start; a `[WARN]` (for example no Blender) only disables that step.
 The backend serves the frontend itself, so there is one server. `--port` and `--host` change the
 address (default `127.0.0.1`, this machine only).
 
-Without `run.py`: `cd backend` then `.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000 --timeout-graceful-shutdown 3`
+Without `run.py`: `cd backend` then `python -m uvicorn app.main:app --port 8000 --timeout-graceful-shutdown 3`
 (the timeout keeps Ctrl+C quick while a live twin page is open).
 
 Open <http://localhost:8000>:
@@ -85,9 +105,9 @@ running is killed, and the job resumes on the next start.
 
 For showing the app live, with a fallback that needs no network:
 
-```powershell
+```bash
 cd backend
-.venv\Scripts\python.exe -m tools.seed_demo     # once, with the server stopped: builds sample sheet 01
+python -m tools.seed_demo     # once, with the server stopped: builds sample sheet 01
 cd ..
 python run.py --open
 ```
@@ -99,9 +119,9 @@ python run.py --open
   If it was never seeded, the page says so. On a fresh database the first `seed_demo` run calls the
   models (about $0.05); later runs hit the cache.
 - **Reduced motion:** with the system setting to reduce motion on (Windows: Settings → Accessibility →
-  Visual effects → Animation effects off), the hero video stays on its poster, the 3D reveal jumps to
+  Visual effects → Animation effects off; macOS: System Settings → Accessibility → Display → Reduce motion), the hero video stays on its poster, the 3D reveal jumps to
   its final state and button / drop-box effects are skipped. Everything else works the same.
-- **Scripted walk-through:** `backend\.venv\Scripts\python.exe backend\tests\ui\demo_full.py` drives a
+- **Scripted walk-through:** `python backend/tests/ui/demo_full.py` drives a
   visible Chrome window through the whole app (drop, stages, reveal, orbit, download, review page,
   viewer, light theme, demo mode, error states, phone width), then waits on the Playwright Inspector.
   Needs the server running and `seed_demo` done; screenshots go to `data/demo/S17/`.
@@ -131,15 +151,15 @@ so a render never holds up the pipeline.
 
 Run these from `backend/`:
 
-```powershell
-.venv\Scripts\python.exe -m pytest -q --ignore=tests/ui   # all unit/API tests; no network (blocked in tests)
-.venv\Scripts\python.exe -m tests.smoke_llm               # real OpenRouter call, < 1 cent
-.venv\Scripts\python.exe -m tests.smoke_injection         # real prompt-injection check, ~1 cent
-.venv\Scripts\python.exe -m tools.e2e                     # sample sheets end to end (server must be stopped)
-.venv\Scripts\python.exe -m tools.seed_demo               # demo mode job (server must be stopped)
-.venv\Scripts\python.exe -m tools.eval_extract --help     # extraction accuracy vs ground truth
-.venv\Scripts\python.exe -m tools.make_demo_pids          # 3 original, free-to-share demo P&IDs -> pids/demo/
-.venv\Scripts\python.exe -m tools.cleanup --days 30       # retention: dry run; add --yes to delete
+```bash
+python -m pytest -q --ignore=tests/ui   # all unit/API tests; no network (blocked in tests)
+python -m tests.smoke_llm               # real OpenRouter call, < 1 cent
+python -m tests.smoke_injection         # real prompt-injection check, ~1 cent
+python -m tools.e2e                     # sample sheets end to end (server must be stopped)
+python -m tools.seed_demo               # demo mode job (server must be stopped)
+python -m tools.eval_extract --help     # extraction accuracy vs ground truth
+python -m tools.make_demo_pids          # 3 original, free-to-share demo P&IDs -> pids/demo/
+python -m tools.cleanup --days 30       # retention: dry run; add --yes to delete
 ```
 
 The UI demos (`backend/tests/ui/demo_*.py`) open a visible Chrome window and need a running server.

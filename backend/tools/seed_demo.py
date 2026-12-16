@@ -4,7 +4,7 @@ The home page plays the newest built job of that project at `/?demo=sample01` (n
 a backup for live demos when the network or OpenRouter is down.
 
 Run from backend/ while the dev server is NOT running (same rules as tools.e2e):
-  .venv/Scripts/python.exe -m tools.seed_demo
+  python -m tools.seed_demo
 
 Earlier LLM replies for the sheet are served from the cache ($0); on a fresh DB the first run costs real
 tokens (about $0.05). Auto-approves at review like a reviewer's Approve click; blocking issues stop it.

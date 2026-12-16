@@ -1,8 +1,8 @@
 """Draws three original demo P&IDs (free to share) for showing the app: ISA-style symbols, tags,
 line numbers, equipment data and a title block, on a 3400 x 2200 px white sheet like the samples.
 
-  .venv/Scripts/python.exe -m tools.make_demo_pids            # -> pids/demo/*.png
-  .venv/Scripts/python.exe -m tools.make_demo_pids --out DIR
+  python -m tools.make_demo_pids            # -> pids/demo/*.png
+  python -m tools.make_demo_pids --out DIR
 
 Sheets: 1 inlet gas scrubber + condensate pumps, 2 crude transfer pumps + product cooler,
 3 gas compressor skid. Drawn from scratch here (no source drawing), so the images are the user's own.
@@ -18,21 +18,41 @@ from app.core.config import PROJECT_DIR
 W, H = 3400, 2200
 INK, PAPER = (0, 0, 0), (255, 255, 255)
 PIPE_W, THIN, SIGNAL_W = 5, 3, 3
-FONTS = Path("C:/Windows/Fonts")
+# Arial (or a metric-compatible stand-in) per OS: the first file found wins.
+FONT_FILES = {
+    "regular": [
+        Path("C:/Windows/Fonts/arial.ttf"),
+        Path("/System/Library/Fonts/Supplemental/Arial.ttf"),  # macOS
+        Path("/Library/Fonts/Arial.ttf"),
+        Path("/usr/share/fonts/truetype/msttcorefonts/Arial.ttf"),  # Linux
+        Path("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+    ],
+    "bold": [
+        Path("C:/Windows/Fonts/arialbd.ttf"),
+        Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
+        Path("/Library/Fonts/Arial Bold.ttf"),
+        Path("/usr/share/fonts/truetype/msttcorefonts/Arial_Bold.ttf"),
+        Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+    ],
+}
 
 
-def _font(name: str, size: int) -> ImageFont.FreeTypeFont:
-    try:
-        return ImageFont.truetype(str(FONTS / name), size)
-    except OSError:
-        return ImageFont.load_default(size)
+def _font(style: str, size: int) -> ImageFont.FreeTypeFont:
+    for path in FONT_FILES[style]:
+        try:
+            return ImageFont.truetype(str(path), size)
+        except OSError:
+            continue
+    return ImageFont.load_default(size)
 
 
-F_TEXT = _font("arial.ttf", 26)
-F_SMALL = _font("arial.ttf", 22)
-F_TAG = _font("arialbd.ttf", 30)
-F_BUBBLE = _font("arialbd.ttf", 23)
-F_TITLE = _font("arialbd.ttf", 40)
+F_TEXT = _font("regular", 26)
+F_SMALL = _font("regular", 22)
+F_TAG = _font("bold", 30)
+F_BUBBLE = _font("bold", 23)
+F_TITLE = _font("bold", 40)
 
 
 class Sheet:
