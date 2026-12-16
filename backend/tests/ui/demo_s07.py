@@ -4,8 +4,8 @@ node, save, reload (edit persists), approve (job -> approved), phone width.
 Setup runs through the API first: new project, upload sheet 01, ingest -> extract -> validate. The LLM
 calls are served from the cache when sheet 01 was extracted before, so it costs ~$0.
 
-Needs the server running:  cd backend && .venv/Scripts/python -m uvicorn app.main:app --port 8000
-Run:                       backend/.venv/Scripts/python backend/tests/ui/demo_s07.py
+Needs the server running:  cd backend && python -m uvicorn app.main:app --port 8000
+Run:                       python backend/tests/ui/demo_s07.py
 """
 import re
 import sys

@@ -14,8 +14,8 @@
 Console errors and CSP violations are captured on every page.
 LLM replies come from the cache (earlier runs of sheets 01 and 06), so the demo costs ~$0.
 
-Needs the server running:  cd backend && .venv/Scripts/python -m uvicorn app.main:app --port 8000
-Run:                       backend/.venv/Scripts/python backend/tests/ui/demo_s16.py [--no-pause]
+Needs the server running:  cd backend && python -m uvicorn app.main:app --port 8000
+Run:                       python backend/tests/ui/demo_s16.py [--no-pause]
 """
 import base64
 import sys

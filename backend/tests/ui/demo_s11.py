@@ -5,8 +5,8 @@ and pauses at `review` -> Review graph -> Approve -> layout + 3D build run in th
 `built` + View 3D -> Re-run from build -> built again. Phone width + console / CSP errors checked.
 LLM replies come from the cache (earlier runs of sheet 01), so the demo costs ~$0.
 
-Needs the server running:  cd backend && .venv/Scripts/python -m uvicorn app.main:app --port 8000
-Run:                       backend/.venv/Scripts/python backend/tests/ui/demo_s11.py [--no-pause]
+Needs the server running:  cd backend && python -m uvicorn app.main:app --port 8000
+Run:                       python backend/tests/ui/demo_s11.py [--no-pause]
 """
 import sys
 import time

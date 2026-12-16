@@ -14,7 +14,7 @@ Rendered once by the dev tool, no LLM calls:
 
 ```
 cd backend
-.venv/Scripts/python.exe -m tools.render_hero --job <built job id>
+python -m tools.render_hero --job <built job id>
 ```
 
 The tool reads the job's `scene.json`, `page_1.png` and latest graph (for each item's drawing

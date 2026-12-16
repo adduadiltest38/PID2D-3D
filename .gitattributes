@@ -1,3 +1,8 @@
+# Text files use LF in the repo and in every checkout (Windows, macOS, Linux).
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+
 # Vendored third-party files: keep exact bytes (sha256 in frontend/vendor/VERSIONS.md), no CRLF conversion.
 frontend/vendor/** -text
 frontend/fonts/** -text

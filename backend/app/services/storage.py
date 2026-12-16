@@ -22,7 +22,13 @@ class StoredFile:
 
 
 def safe_join(base: Path, *parts: str) -> Path:
-    """Join parts under base; raise if the result escapes base (traversal, absolute, drive)."""
+    """Join parts under base; raise if the result escapes base (traversal, absolute, drive).
+
+    Stored paths are POSIX (see rel_path), so a backslash or a colon (Windows drive, NTFS stream)
+    is refused on every OS: the same input is rejected on Windows, macOS and Linux alike.
+    """
+    if any("\\" in str(p) or ":" in str(p) for p in parts):
+        raise UnsafePathError("path escapes storage root")
     base = base.resolve()
     target = base.joinpath(*parts).resolve()
     if not target.is_relative_to(base) or target == base:

@@ -1,8 +1,8 @@
 """Score an extracted PIDGraph against hand-made ground truth (pids/ground_truth/*.json).
 
 Run from backend/:
-  .venv/Scripts/python.exe -m tools.eval_extract --truth ../pids/ground_truth/01_HP_Separator.json --pred graph.json
-  .venv/Scripts/python.exe -m tools.eval_extract --truth ../pids/ground_truth/01_HP_Separator.json \
+  python -m tools.eval_extract --truth ../pids/ground_truth/01_HP_Separator.json --pred graph.json
+  python -m tools.eval_extract --truth ../pids/ground_truth/01_HP_Separator.json \
       --run ../pids/01_HP_Separator_Kenexis.png            # real pipeline: upload, ingest, extract (costs tokens)
   ... --run ../pids/_source/kenexis.pdf --page 3           # one PDF page (vector path)
 

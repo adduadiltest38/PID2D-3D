@@ -1,7 +1,7 @@
 """Demo (visible Chrome): create project, upload P&ID, watch job status, error cases, phone width.
 
-Needs the server running:  cd backend && .venv/Scripts/python -m uvicorn app.main:app --port 8000
-Run:                       backend/.venv/Scripts/python backend/tests/ui/demo_s02.py
+Needs the server running:  cd backend && python -m uvicorn app.main:app --port 8000
+Run:                       python backend/tests/ui/demo_s02.py
 """
 import sys
 import time

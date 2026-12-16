@@ -1,7 +1,7 @@
 """Demo (visible Chrome): upload via Swagger /docs.
 
-Needs the server running:  cd backend && .venv/Scripts/python -m uvicorn app.main:app --port 8000
-Run:                       backend/.venv/Scripts/python backend/tests/ui/demo_s01_upload.py
+Needs the server running:  cd backend && python -m uvicorn app.main:app --port 8000
+Run:                       python backend/tests/ui/demo_s01_upload.py
 """
 import json
 import sys

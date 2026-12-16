@@ -5,8 +5,8 @@ Console errors and CSP violations are captured; any one fails the demo.
 Setup runs through the API first: new project, upload sheet 01, ingest -> extract -> validate (LLM cache from
 earlier runs, ~$0) -> approve -> layout -> build (headless Blender, BLENDER_PATH in backend/.env).
 
-Needs the server running:  cd backend && .venv/Scripts/python -m uvicorn app.main:app --port 8000
-Run:                       backend/.venv/Scripts/python backend/tests/ui/demo_s10.py [--no-pause]
+Needs the server running:  cd backend && python -m uvicorn app.main:app --port 8000
+Run:                       python backend/tests/ui/demo_s10.py [--no-pause]
 """
 import json
 import struct

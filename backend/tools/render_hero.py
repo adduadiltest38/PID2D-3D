@@ -1,8 +1,8 @@
 """Renders the home page hero loop from a built job's files (no LLM calls, no DB).
 
 Run from backend/ (reads DATA_DIR / BLENDER_PATH from backend/.env; safe while the server runs):
-  .venv/Scripts/python.exe -m tools.render_hero --job <job id>                     # -> frontend/media
-  .venv/Scripts/python.exe -m tools.render_hero --job <job id> --stills 1,40,120 --out ../data/demo/S14
+  python -m tools.render_hero --job <job id>                     # -> frontend/media
+  python -m tools.render_hero --job <job id> --stills 1,40,120 --out ../data/demo/S14
 
 Inputs are the job's scene.json, page_1.png and its latest graph (reviewed > validated > raw, for
 the drawing bbox each item rises from). Blender runs the fixed script blender/hero_anim.py with

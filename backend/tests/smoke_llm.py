@@ -1,6 +1,6 @@
 """Manual smoke test (real OpenRouter call, costs a fraction of a cent). Not collected by pytest.
 
-Run from backend/:  .venv/Scripts/python.exe -m tests.smoke_llm
+Run from backend/:  python -m tests.smoke_llm
 Checks: configured slugs exist on OpenRouter; per model (text + vision slug) a tiny call returns
 valid JSON, an LLMCall row is written, and the second identical call is a cache hit. Never prints the API key.
 """
